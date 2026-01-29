@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Pharmacist (Gemini)</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #eef2f3; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; text-align: center; font-size: 2.5em; margin-bottom: 10px; }
+        p.subtitle { text-align: center; color: #7f8c8d; margin-bottom: 40px; }
+        
+        .upload-area { border: 3px dashed #3498db; padding: 40px; text-align: center; border-radius: 15px; background: #f0f8ff; transition: 0.3s; cursor: pointer; }
+        .upload-area:hover { background: #e1f0fa; border-color: #2980b9; }
+        .upload-area label { cursor: pointer; font-size: 1.2em; color: #2980b9; font-weight: bold; }
+        input[type="file"] { display: none; }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 30px; border-radius: 10px; overflow: hidden; box-shadow: 0 0 20px rgba(0,0,0,0.05); }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background-color: #3498db; color: white; text-transform: uppercase; font-size: 0.9em; letter-spacing: 1px; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover { background-color: #f9f9f9; }
+        
+        .med-name { font-weight: bold; color: #2c3e50; font-size: 1.1em; }
+        .price-tag { color: #e67e22; font-weight: bold; }
+        .safety-info { color: #e74c3c; font-size: 0.95em; }
+        .substitute { color: #27ae60; font-weight: bold; font-style: italic; }
+        
+        .image-preview { max-width: 100%; border-radius: 10px; margin-top: 30px; border: 5px solid #fff; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>💊 AI Pharmacist</h1>
+    <p class="subtitle">Upload a prescription to get Medicines, Prices, Safety & Substitutes instantly.</p>
+    
+    <form method="POST" enctype="multipart/form-data" id="uploadForm">
+        <div class="upload-area" onclick="document.getElementById('file-upload').click()">
+            <label>📂 Click to Upload Prescription Image</label>
+            <input id="file-upload" type="file" name="file" onchange="document.getElementById('uploadForm').submit()">
+        </div>
+    </form>
+
+    {% if img_url %}
+        <img src="{{ img_url }}" alt="Prescription" class="image-preview">
+        
+        {% if results %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Medicine</th>
+                    <th>Est. Price (India)</th>
+                    <th>Safety Warnings</th>
+                    <th>Cheaper Generic</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for med in results %}
+                <tr>
+                    <td class="med-name">{{ med.name }}</td>
+                    <td class="price-tag">{{ med.price }}</td>
+                    <td class="safety-info">{{ med.safety }}</td>
+                    <td class="substitute">{{ med.substitute }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <div style="text-align:center; margin-top:30px; color:#95a5a6;">
+                <h3>Could not identify medicines.</h3>
+                <p>Please try a clearer image.</p>
+            </div>
+        {% endif %}
+    {% endif %}
+</div>
+
+</body>
+</html>

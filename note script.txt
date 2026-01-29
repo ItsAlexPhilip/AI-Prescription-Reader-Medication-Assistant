@@ -1,0 +1,69 @@
+In our daily lives, handwritten medical prescriptions are still very common, especially in countries like India. However, many patients struggle to read and understand these prescriptions correctly.
+
+
+Handwritten prescriptions are often unclear or difficult to read, so Patients may misinterpret medicine names, dosage, or timing which can lead to:
+
+             Wrong medication intake
+
+             Missed doses
+
+             Drug interactions
+
+             Increased healthcare costs
+
+
+This problem becomes even more serious for elderly patients, people with limited medical knowledge
+
+So what's our motive?
+
+Not everyone can:
+
+   *Understand complex medical terms
+
+   *Afford branded medicines
+ 
+   *Access a pharmacist or doctor every time
+
+   *Many patients are not aware of cheaper generic alternatives
+
+So, there is a strong need for a smart system that can not only read prescriptions but also explain them in a simple, affordable, and user-friendly way.
+
+
+
+SOLUTION
+
+To address these issues, our team is building an AI-powered healthcare assistant that can read handwritten prescriptions and help patients understand their medication clearly.
+
+
+
+The system:
+
+      -Reads handwritten prescriptions using AI
+
+      -Extracts medicine names, dosage, and schedule
+
+      -Explains the medication in simple language
+
+      -Recommends affordable generic alternatives
+
+      -Checks for drug interactions and safety risks
+
+      -Supports regional languages for better accessibility
+
+
+
+One of the key highlights of our project is recommending affordable generic medicines by analyzing the doctor’s prescription.
+
+why it’s important:
+
+           Generic medicines:
+                    -Have the same effectiveness
+                    -Are much cheaper than branded medicines
+
+This helps:
+
+-Reduce healthcare expenses
+-Make treatment accessible to more people
+
+
+In the next sections, my team mates will explain how did we implement this system, 
